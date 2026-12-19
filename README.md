@@ -7,8 +7,8 @@ Les visiteurs parcourent la flotte, ouvrent un véhicule et contactent l’équi
 ## Points clés
 
 - **React 19 + Vite 8 + TypeScript 7**, configuration stricte (`verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals`).
-- **Tailwind CSS 3.4** : palette navy `#102B78` / `#061438` et or `#F5B900`, police Inter, ombres personnalisées.
-- **Navbar bleue en permanence** (`bg-navy-800` = `#102B78`), bordure `border-white/10`, ombre `shadow-nav` au défilement ; tiroir mobile `bg-navy-900` avec textes clairs. Plus de variante transparente/blanche.
+- **Tailwind CSS 3.4** : identité premium éditoriale — Midnight Navy `#0A1530` (`midnight` / `navy-950`), Royal Blue `#17377E` (`royal` / `navy-800`), Champagne Gold `#D5A83D` (`champagne` / `gold-500`), Ivoire `#F6F5F1` (`ivory` / `mist`) et Carbone `#181818` (`carbon`). Typos **Manrope** (display : titres, boutons, navigation) + **Inter** (corps de texte). Coins carrés, filets fins, or utilisé avec parcimonie.
+- **Navbar transparente sur le hero** (dégradé Midnight en haut de page) puis **`bg-midnight/90 backdrop-blur-md`** dès 24 px de défilement ; soulignement champagne sur le lien actif ; tiroir mobile plein écran `bg-midnight` avec liens numérotés.
 - **Vrai logo de marque** : `public/logo/logo-trim.png` (recadré depuis `public/logo/logo.png`), voir la section [Identité visuelle](#identité-visuelle-et-ressources).
 - **React Router 7** avec routes françaises et transitions de page animées (Framer Motion 15, `MotionConfig reducedMotion="user"`).
 - **Icônes Lucide**, helper de classes `clsx` + `tailwind-merge`.
@@ -19,9 +19,9 @@ Les visiteurs parcourent la flotte, ouvrent un véhicule et contactent l’équi
 
 | Route | Page | Notes |
 | --- | --- | --- |
-| `/` | Accueil | Hero, avantages, 4 véhicules vedettes, « Pourquoi SABR MOBILITY », processus en 3 étapes, témoignages d’exemple, bandeau CTA |
-| `/vehicules` | Véhicules | Filtres par catégorie et recherche synchronisés avec l’URL : `?categorie=SUV`, `?q=camry` |
-| `/vehicules/:slug` | Fiche véhicule | Galerie interactive (flèches, vignettes, clavier ← →), caractéristiques, conditions de location, encart WhatsApp collant, véhicules similaires |
+| `/` | Accueil | Hero cinématique, bandeau de chiffres, collage « L’expérience SABR MOBILITY », collection asymétrique (4 véhicules vedettes), « Pourquoi SABR MOBILITY », processus en 3 étapes, témoignages d’exemple, bandeau CTA |
+| `/vehicules` | Véhicules | Onglets texte par catégorie (soulignement champagne, barre collante sur desktop) et recherche synchronisés avec l’URL : `?categorie=SUV`, `?q=camry` |
+| `/vehicules/:slug` | Fiche véhicule | En-tête Midnight avec galerie (fondu/zoom, compteur 01 — 03, flèches, vignettes, clavier ← →), caractéristiques, conditions de location, encart WhatsApp Midnight collant, véhicules similaires |
 | `/a-propos` | À propos | Piliers de la marque (Location / Gestion / Transport), aperçu de la flotte par catégorie |
 | `/contact` | Contact | Cartes WhatsApp & téléphone, checklist de message, FAQ (`<details>`) |
 | `*` | 404 | Affichée aussi pour un slug de véhicule inconnu |
@@ -117,7 +117,7 @@ Chaque lien WhatsApp utilise `target="_blank"` et `rel="noopener noreferrer"`.
 
 ## Gérer la flotte
 
-Tout le contenu des véhicules vit dans **`src/data/vehicles.ts`** (tableau `vehicles`) et est lu via **`src/lib/vehicles.ts`** (`getVehicles`, `getFeaturedVehicles`, `getVehicleBySlug`, `getSimilarVehicles`, `getCategoryCounts`). Pour brancher une API REST plus tard, remplacez le corps de ces fonctions par des appels `fetch` — les noms et les formes restent identiques.
+Tout le contenu des véhicules vit dans **`src/data/vehicles.ts`** (tableau `vehicles`) et est lu via **`src/lib/vehicles.ts`** (`getVehicles`, `getFeaturedVehicles`, `getShowcaseVehicles`, `getVehicleBySlug`, `getSimilarVehicles`, `getCategoryCounts`). `getShowcaseVehicles` classe les véhicules vedettes pour la collection asymétrique de l’accueil : un véhicule « lead » (un modèle Luxe en priorité) et les autres en second rideau. Pour brancher une API REST plus tard, remplacez le corps de ces fonctions par des appels `fetch` — les noms et les formes restent identiques.
 
 ```ts
 export interface Vehicle {
@@ -168,20 +168,25 @@ La recherche de `src/lib/vehicles.ts` indexe à la fois la valeur technique et l
 
 ## Identité visuelle et ressources
 
-- **Couleurs / ombres / police** — `tailwind.config.js` (`navy`, `gold`, `charcoal`, `mist`, `shadow-card`, `shadow-card-hover`, `shadow-nav`, `shadow-gold`). Styles de base et helpers `.container-page` / `.section` dans `src/index.css`.
-- **Police** — Inter chargée depuis Google Fonts dans `index.html`.
+- **Couleurs / ombres / polices** — `tailwind.config.js` :
+  - `navy` (`navy-950` = Midnight `#0A1530`, `navy-800` = Royal `#17377E`) et `gold` (`gold-500` = Champagne `#D5A83D`) reconstruits autour de la nouvelle identité ; alias sémantiques `midnight`, `royal`, `champagne`, `ivory` (`#F6F5F1`), `carbon` (`#181818`) ; `mist` reste un alias de `ivory`.
+  - `fontFamily.display` (Manrope) pour tous les titres (`h1–h6`), boutons, navigation et sur-titres ; `fontFamily.sans` (Inter) pour le corps de texte.
+  - Ombres `shadow-card`, `shadow-card-hover`, `shadow-nav`, `shadow-gold` adoucies en teinte Midnight.
+- **Styles de base et utilitaires** — `src/index.css` : `.container-page` (`max-w-[90rem]`, gouttières 20 → 64 px), `.section` (`py-20` → `py-36`), `.eyebrow` (petit label Manrope majuscule très espacé), `.display-hero` (majuscules condensées, `line-height: 0.92`), `.display-title`, `.text-outline` / `.text-outline-gold` (chiffres en contour), `.no-scrollbar` ; anneau de focus et `::selection` en champagne.
+- **Polices** — Manrope (300–800) + Inter (400–700) chargées depuis Google Fonts dans `index.html`.
 - **Logo** — `public/logo/` :
 
   | Fichier | Dimensions | Usage |
   | --- | --- | --- |
   | `logo.png` | 1254 × 1254, fond transparent | Fichier source d’origine fourni par le propriétaire — non affiché tel quel dans l’interface |
   | `logo-trim.png` | 446 × 200, fond transparent | Lockup recadré (emblème + SABR + MOBILITY + slogan « Location • Gestion • Transport ») — utilisé par `Logo.tsx` dans la navbar et par le pied de page |
-  | `favicon.png` | 64 × 64 | Favicon : carré navy arrondi (`#061438`) avec emblème / SABR / MOBILITY |
-  | `apple-touch-icon.png` | 180 × 180 | Icône iOS, carré navy plein (iOS applique lui-même ses coins arrondis) |
+  | `favicon.png` | 64 × 64 | Favicon : carré Midnight arrondi (`#0A1530`) avec emblème / SABR / MOBILITY |
+  | `apple-touch-icon.png` | 180 × 180 | Icône iOS, carré Midnight plein (iOS applique lui-même ses coins arrondis) |
 
-- Les dérivés ont été générés avec `System.Drawing` (PowerShell) : dans le PNG source, l’artwork utile occupe `x 100–1157`, `y 496–956` — bande emblème `y 496–662`, « SABR » `y 672–810`, « MOBILITY » `y 837–903`, slogan `y 932–956`. Le recadrage ajoute 12 px de marge autour de cette boîte, puis met à l’échelle 446 × 200 ; les icônes ré-empilent les trois bandes (emblème, SABR, MOBILITY) à leurs positions horizontales d’origine sur un fond `#061438`.
-- `src/components/ui/Logo.tsx` est volontairement minimal : un `<img src="/logo/logo-trim.png" width={446} height={200} alt="SABR MOBILITY">` dans un lien vers `/`. L’artwork est or + argent/blanc : il est prévu pour la **navbar bleue** et le **pied de page navy** — ne pas le poser sur un fond clair.
-- **Navbar** (`src/components/layout/Navbar.tsx`) : fond `bg-navy-800` permanent quel que soit le défilement, texte blanc, liens actifs soulignés en or (`bg-gold-500`), bouton hamburger et tiroir mobile en `bg-navy-900`. Les pages intérieures (`PageHero`) et le hero gardent leurs marges hautes prévues pour une barre de 72 px (mobile) / 80 px (desktop).
+- Les dérivés ont été générés avec `System.Drawing` (PowerShell) : dans le PNG source, l’artwork utile occupe `x 100–1157`, `y 496–956` — bande emblème `y 496–662`, « SABR » `y 672–810`, « MOBILITY » `y 837–903`, slogan `y 932–956`. Le recadrage ajoute 12 px de marge autour de cette boîte, puis met à l’échelle 446 × 200 ; les icônes ré-empilent les trois bandes (emblème, SABR, MOBILITY) à leurs positions horizontales d’origine sur un fond `#0A1530` (recoloré depuis l’ancien `#061438`).
+- `src/components/ui/Logo.tsx` est volontairement minimal : un `<img src="/logo/logo-trim.png" width={446} height={200} alt="SABR MOBILITY">` dans un lien vers `/`. L’artwork est or + argent/blanc : il est prévu pour la **navbar** (transparente sur le hero, Midnight au défilement) et le **pied de page Midnight** — ne pas le poser sur un fond clair.
+- **Navbar** (`src/components/layout/Navbar.tsx`) : transparente sur le hero avec dégradé Midnight, puis `bg-midnight/90 backdrop-blur-md` + bordure `border-white/10` dès 24 px de défilement ; liens en Manrope 12 px majuscules, soulignement champagne sur l’actif ; tiroir mobile plein écran (`fixed inset-0 bg-midnight`) avec fermeture Échap et verrouillage du défilement. Les pages intérieures (`PageHero`) et le hero gardent leurs marges hautes prévues pour une barre de 72 px (mobile) / 80 px (desktop).
+- **Animations** — `src/utils/motion.ts` (`heroLine`, `heroStagger`, `heroFade`, `imageReveal`, `pageFade`, `easeOutExpo`, `easeOutSoft`) et `src/components/ui/ParallaxImage.tsx` (parallaxe liée au défilement, désactivée via `useReducedMotion`).
 
 ## SEO et déploiement
 
@@ -192,7 +197,7 @@ La recherche de `src/lib/vehicles.ts` indexe à la fois la valeur technique et l
   - Netlify : ajoutez un fichier `_redirects` dans `public/` contenant `/* /index.html 200`.
   - Vercel : ajoutez la réécriture `{ "source": "/(.*)", "destination": "/index.html" }`.
   - Nginx : `try_files $uri $uri/ /index.html;`.
-- Sortie de build : `npm run build` → `dist/` (fichiers statiques + `images/` + `logo/`). Build actuel : `index.html` 2,07 Ko (gzip 0,76 Ko), CSS 31,13 Ko (gzip 6,55 Ko) et JS 513,77 Ko (gzip 162,16 Ko, React + Router + Framer Motion + Lucide inclus).
+- Sortie de build : `npm run build` → `dist/` (fichiers statiques + `images/` + `logo/`). Build actuel : `index.html` 2,11 Ko (gzip 0,78 Ko), CSS 38,50 Ko (gzip 7,71 Ko) et JS 531,08 Ko (gzip 167,67 Ko, React + Router + Framer Motion + Lucide inclus).
 
 ## Crédits photos
 
@@ -255,9 +260,9 @@ frontend/
 │  ├─ hooks/                   # usePageMeta, useScrolled, useLockBodyScroll
 │  ├─ types/vehicle.ts
 │  ├─ components/
-│  │  ├─ ui/                   # Button, Badge, SectionTitle, Reveal, WhatsAppButton, PageHero, Logo
+│  │  ├─ ui/                   # Button, Badge, SectionTitle, Reveal, ParallaxImage, WhatsAppButton, PageHero, Logo
 │  │  ├─ layout/               # Navbar, Footer, Layout, ScrollToTop
-│  │  ├─ home/                 # Hero, Benefits, FeaturedVehicles, WhyChooseUs, HowItWorks, CTASection, Testimonials
+│  │  ├─ home/                 # Hero, StatsStrip, Experience, FeaturedVehicles, WhyChooseUs, HowItWorks, CTASection, Testimonials
 │  │  └─ vehicles/             # VehicleCard, VehicleFilters, VehicleGrid, VehicleGallery, EnquiryCard, SimilarVehicles
 │  └─ pages/                   # Home, Fleet, VehicleDetails, About, Contact, NotFound
 ├─ .env.example, tailwind.config.js, vite.config.ts, tsconfig*.json
@@ -272,5 +277,3 @@ frontend/
 - Les témoignages sont clairement signalés comme contenus d’exemple tant que de vrais avis ne sont pas fournis.
 - Certaines caractéristiques de démonstration et la plupart des photos sont provisoires et doivent être remplacées par des informations vérifiées.
 - Les anciennes routes anglaises (`/fleet`, `/about`) ne sont pas redirigées et affichent la page 404.
-#   v o i t u r e  
- 

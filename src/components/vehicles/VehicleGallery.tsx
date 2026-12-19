@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { cn } from '@/utils/cn'
+import { easeOutSoft } from '@/utils/motion'
 
 interface VehicleGalleryProps {
   images: string[]
@@ -9,14 +10,13 @@ interface VehicleGalleryProps {
 }
 
 const slideVariants = {
-  enter: (direction: number) => ({ opacity: 0, x: direction > 0 ? 48 : -48 }),
-  center: { opacity: 1, x: 0 },
-  exit: (direction: number) => ({ opacity: 0, x: direction > 0 ? -48 : 48 }),
+  enter: { opacity: 0, scale: 1.04 },
+  center: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 1.02 },
 }
 
 export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
   const [index, setIndex] = useState(0)
-  const [direction, setDirection] = useState(1)
   const count = images.length
 
   const goTo = useCallback(
@@ -24,11 +24,9 @@ export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
       if (count === 0) {
         return
       }
-      const normalized = (next + count) % count
-      setDirection(normalized >= index ? 1 : -1)
-      setIndex(normalized)
+      setIndex((next + count) % count)
     },
-    [count, index],
+    [count],
   )
 
   if (count === 0) {
@@ -52,27 +50,26 @@ export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
             goTo(index - 1)
           }
         }}
-        className="relative overflow-hidden rounded-[2rem] bg-navy-950 shadow-card-hover"
+        className="relative overflow-hidden bg-midnight"
       >
-        <div className="relative aspect-[16/10] w-full sm:aspect-[16/9]">
-          <AnimatePresence initial={false} custom={direction}>
+        <div className="relative aspect-[4/3] w-full sm:aspect-[16/9]">
+          <AnimatePresence initial={false}>
             <motion.img
               key={images[index]}
               src={images[index]}
               alt={`${alt} — photo ${index + 1} sur ${count}`}
-              custom={direction}
               variants={slideVariants}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.35, ease: 'easeOut' }}
+              transition={{ duration: 0.6, ease: easeOutSoft }}
               draggable={false}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-navy-950/15"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/50 via-transparent to-midnight/20"
           />
         </div>
 
@@ -82,7 +79,7 @@ export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
               type="button"
               onClick={() => goTo(index - 1)}
               aria-label="Photo précédente"
-              className="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-card transition-colors hover:bg-white sm:left-4"
+              className="absolute left-4 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/25 bg-midnight/30 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-midnight sm:left-5"
             >
               <ChevronLeft aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -90,15 +87,19 @@ export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
               type="button"
               onClick={() => goTo(index + 1)}
               aria-label="Photo suivante"
-              className="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy-900 shadow-card transition-colors hover:bg-white sm:right-4"
+              className="absolute right-4 top-1/2 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/25 bg-midnight/30 text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-midnight sm:right-5"
             >
               <ChevronRight aria-hidden="true" className="h-5 w-5" />
             </button>
             <p
               aria-live="polite"
-              className="absolute bottom-4 right-4 rounded-full bg-navy-950/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur"
+              className="absolute bottom-4 left-4 font-display text-[11px] font-bold tracking-[0.24em] text-white/60 sm:bottom-5 sm:left-6"
             >
-              {index + 1} / {count}
+              <span className="text-white">{String(index + 1).padStart(2, '0')}</span>
+              <span aria-hidden="true" className="mx-2 text-white/40">
+                —
+              </span>
+              {String(count).padStart(2, '0')}
             </p>
           </>
         ) : null}
@@ -116,10 +117,8 @@ export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
                   aria-label={`Afficher la photo ${imageIndex + 1}`}
                   aria-current={active ? 'true' : undefined}
                   className={cn(
-                    'block aspect-[4/3] w-full overflow-hidden rounded-2xl transition',
-                    active
-                      ? 'ring-2 ring-gold-500 ring-offset-2'
-                      : 'opacity-70 hover:opacity-100',
+                    'relative block aspect-[3/2] w-full overflow-hidden bg-midnight transition-opacity duration-300',
+                    active ? 'opacity-100' : 'opacity-45 hover:opacity-80',
                   )}
                 >
                   <img
@@ -129,6 +128,13 @@ export function VehicleGallery({ images, alt }: VehicleGalleryProps) {
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      'absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gold-500 transition-transform duration-300',
+                      active ? 'scale-x-100' : 'scale-x-0',
+                    )}
                   />
                 </button>
               </li>

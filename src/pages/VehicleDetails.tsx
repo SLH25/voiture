@@ -1,6 +1,5 @@
 import { ArrowLeft, CircleCheck } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
-import { PageHero } from '@/components/ui/PageHero'
 import { EnquiryCard } from '@/components/vehicles/EnquiryCard'
 import { SimilarVehicles } from '@/components/vehicles/SimilarVehicles'
 import { VehicleGallery } from '@/components/vehicles/VehicleGallery'
@@ -48,69 +47,140 @@ export function VehicleDetails() {
     { label: 'Prix', value: site.priceLabel },
   ]
 
+  const quickFacts = [
+    { label: 'Année', value: String(vehicle.year) },
+    { label: 'Boîte', value: TRANSMISSION_LABELS[vehicle.transmission] },
+    { label: 'Places', value: String(vehicle.seats) },
+  ]
+
   return (
     <>
-      <PageHero
-        eyebrow={CATEGORY_LABELS[vehicle.category]}
-        title={title}
-        description={`${vehicle.year} · ${TRANSMISSION_LABELS[vehicle.transmission]} · ${vehicle.seats} places — prix sur demande, confirmé sur WhatsApp.`}
-        crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Véhicules', to: '/vehicules' }, { label: name }]}
-      />
+      <section className="relative isolate overflow-hidden bg-midnight pb-14 text-white sm:pb-16">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(90%_120%_at_80%_0%,#17377E_0%,#0A1530_60%)]"
+        />
+        <div className="container-page relative pt-32 sm:pt-40">
+          <nav aria-label="Fil d’Ariane">
+            <ol className="flex flex-wrap items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">
+              <li>
+                <Link to="/" className="transition-colors hover:text-white">
+                  Accueil
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-white/25">
+                /
+              </li>
+              <li>
+                <Link to="/vehicules" className="transition-colors hover:text-white">
+                  Véhicules
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-white/25">
+                /
+              </li>
+              <li>
+                <span aria-current="page" className="text-white/80">
+                  {name}
+                </span>
+              </li>
+            </ol>
+          </nav>
 
-      <section className="section bg-white">
+          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-8">
+              <p className="eyebrow flex items-center gap-3 text-gold-300">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+                {CATEGORY_LABELS[vehicle.category]}
+                <span aria-hidden="true" className="text-white/40">
+                  ·
+                </span>
+                <span className="text-white/70">{vehicle.year}</span>
+              </p>
+              <h1 className="display-hero mt-5 text-[clamp(2.2rem,5.2vw,4.4rem)] text-white">
+                {title}
+              </h1>
+              <p className="mt-5 text-base text-white/60">
+                {vehicle.year} · {TRANSMISSION_LABELS[vehicle.transmission]} · {vehicle.seats}{' '}
+                places — prix sur demande, confirmé sur WhatsApp.
+              </p>
+            </div>
+
+            <dl className="flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-5 lg:col-span-4 lg:justify-end">
+              {quickFacts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="eyebrow text-[10px] text-white/40">{fact.label}</dt>
+                  <dd className="mt-1.5 font-display text-base font-semibold text-white">
+                    {fact.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mt-10 sm:mt-12">
+            <VehicleGallery images={vehicle.images} alt={title} />
+            <p className="mt-3 text-xs text-white/50">
+              Photos illustratives — le véhicule exact peut légèrement différer.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="container-page">
           <Link
             to="/vehicules"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-colors hover:text-gold-700"
+            className="group inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500 transition-colors hover:text-carbon"
           >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            <ArrowLeft
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1"
+            />
             Retour aux véhicules
           </Link>
 
-          <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+          <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14 xl:gap-20">
             <div className="min-w-0">
-              <VehicleGallery images={vehicle.images} alt={title} />
-              <p className="mt-3 text-xs text-slate-500">
-                Photos illustratives — le véhicule exact peut légèrement différer.
+              <h2 className="display-title text-3xl text-carbon sm:text-4xl">
+                À propos de ce véhicule
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-slate-600 sm:text-xl">
+                {vehicle.description}
               </p>
 
-              <div className="mt-10">
-                <h2 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
-                  À propos de ce véhicule
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                  {vehicle.description}
-                </p>
-              </div>
-
-              <div className="mt-10">
-                <h2 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+              <div className="mt-12">
+                <h2 className="display-title text-3xl text-carbon sm:text-4xl">
                   Caractéristiques principales
                 </h2>
-                <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <dl className="mt-6 grid grid-cols-2 border-l border-t border-slate-900/10 sm:grid-cols-4">
                   {specs.map((spec) => (
                     <div
                       key={spec.label}
-                      className="rounded-2xl border border-slate-100 bg-mist/70 px-4 py-3.5"
+                      className="border-b border-r border-slate-900/10 px-4 py-4 sm:px-5 sm:py-5"
                     >
-                      <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
-                        {spec.label}
-                      </dt>
-                      <dd className="mt-1 text-sm font-semibold text-navy-900">{spec.value}</dd>
+                      <dt className="eyebrow text-[10px] text-slate-400">{spec.label}</dt>
+                      <dd className="mt-1.5 font-display text-base font-semibold text-carbon">
+                        {spec.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
               {vehicle.features && vehicle.features.length > 0 ? (
-                <div className="mt-10">
-                  <h2 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
-                    Points forts
-                  </h2>
-                  <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="mt-12">
+                  <h2 className="display-title text-3xl text-carbon sm:text-4xl">Points forts</h2>
+                  <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {vehicle.features.map((feature) => (
-                      <li key={feature} className="flex gap-2.5 text-base text-slate-700">
-                        <CircleCheck aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-600" />
+                      <li
+                        key={feature}
+                        className="flex gap-3 border-b border-slate-900/10 pb-3 text-base text-slate-700"
+                      >
+                        <CircleCheck
+                          aria-hidden="true"
+                          className="mt-1 h-5 w-5 shrink-0 text-gold-600"
+                        />
                         {feature}
                       </li>
                     ))}
@@ -118,8 +188,8 @@ export function VehicleDetails() {
                 </div>
               ) : null}
 
-              <div className="mt-10 rounded-3xl border border-slate-100 bg-white p-6 shadow-card sm:p-8">
-                <h2 className="text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">
+              <div className="mt-12 bg-ivory p-6 sm:p-8">
+                <h2 className="display-title text-2xl text-carbon sm:text-3xl">
                   Conditions de location
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-slate-600">
@@ -127,7 +197,7 @@ export function VehicleDetails() {
                   sur WhatsApp avant tout engagement. Quand vous nous contactez pour le véhicule{' '}
                   {title}, nous vous indiquons :
                 </p>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-6 space-y-3">
                   {conditions.map((item) => (
                     <li key={item} className="flex gap-3 text-base text-slate-700">
                       <CircleCheck

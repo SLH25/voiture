@@ -1,4 +1,4 @@
-import { Quote, Star } from 'lucide-react'
+import { Star } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionTitle } from '@/components/ui/SectionTitle'
@@ -31,9 +31,9 @@ const testimonials = [
 
 export function Testimonials() {
   return (
-    <section className="section bg-white">
+    <section className="section bg-ivory">
       <div className="container-page">
-        <div className="flex flex-col items-center gap-5 text-center">
+        <div className="flex flex-col items-center gap-6 text-center">
           <Badge variant="outline">Contenu d’exemple</Badge>
           <SectionTitle
             align="center"
@@ -43,32 +43,21 @@ export function Testimonials() {
           />
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-3 lg:gap-10">
           {testimonials.map((testimonial, index) => (
             <Reveal key={testimonial.quote} delay={index * 0.07} className="h-full">
-              <figure className="flex h-full flex-col rounded-3xl border border-slate-100 bg-mist/70 p-7">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-1" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <Star key={starIndex} className="h-4 w-4 fill-gold-500 text-gold-500" />
-                    ))}
-                  </div>
-                  <Quote aria-hidden="true" className="h-7 w-7 text-navy-200" />
+              <figure className="flex h-full flex-col border-t-2 border-gold-500 pt-6">
+                <div className="flex gap-1" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, starIndex) => (
+                    <Star key={starIndex} className="h-3.5 w-3.5 fill-gold-500 text-gold-500" />
+                  ))}
                 </div>
-                <blockquote className="mt-5 flex-1 text-base leading-relaxed text-slate-700">
+                <blockquote className="mt-5 flex-1 font-display text-lg leading-snug text-carbon sm:text-xl">
                   “{testimonial.quote}”
                 </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-200/80 pt-5">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy-800 text-sm font-bold text-white"
-                  >
-                    {testimonial.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="block text-sm font-bold text-navy-900">{testimonial.name}</span>
-                    <span className="block text-xs text-slate-500">{testimonial.context}</span>
-                  </span>
+                <figcaption className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-900/10 pt-5">
+                  <span className="text-sm font-semibold text-carbon">{testimonial.name}</span>
+                  <span className="text-xs text-slate-500">{testimonial.context}</span>
                   <Badge variant="light" className="ml-auto">
                     Exemple
                   </Badge>

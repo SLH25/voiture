@@ -1,22 +1,18 @@
-import { MessageCircle, Search, ShieldCheck } from 'lucide-react'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 
 const steps = [
   {
-    icon: Search,
     title: 'Parcourir les véhicules',
     description:
       'Ouvrez le véhicule qui vous plaît pour voir ses photos, ses caractéristiques clés et sa catégorie.',
   },
   {
-    icon: MessageCircle,
     title: 'Envoyer un message WhatsApp',
     description:
       'Touchez un bouton WhatsApp. Un message est prérempli avec les détails du véhicule — ajoutez vos dates et envoyez-le.',
   },
   {
-    icon: ShieldCheck,
     title: 'Confirmer avec notre équipe',
     description:
       'Nous vous répondons avec le prix, la disponibilité et les conditions de location. Une fois tout accepté, votre voiture est réservée.',
@@ -25,34 +21,32 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="section bg-mist">
+    <section className="section bg-white">
       <div className="container-page">
         <SectionTitle
-          align="center"
+          index="04"
           eyebrow="Comment ça marche"
           title="De la découverte à la réservation en trois étapes"
           description="Pas de compte, pas de formulaire de paiement en ligne. WhatsApp est le seul canal que nous utilisons pour les réservations : chaque détail est confirmé par une vraie personne."
         />
 
-        <ol className="mt-12 grid gap-6 lg:grid-cols-3">
-          {steps.map(({ icon: Icon, title, description }, index) => (
-            <li key={title} className="h-full">
-              <Reveal delay={index * 0.08} className="h-full">
-                <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-card ring-1 ring-slate-900/5">
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-6 top-4 text-5xl font-extrabold text-navy-50"
-                  >
-                    0{index + 1}
-                  </span>
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-500 text-navy-950 shadow-gold">
-                    <Icon aria-hidden="true" className="h-6 w-6" />
-                  </span>
-                  <h3 className="relative mt-6 text-lg font-bold text-navy-900">{title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-slate-600">
-                    {description}
-                  </p>
-                </div>
+        <ol className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-3 lg:gap-0">
+          {steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="h-full lg:border-l lg:border-slate-900/10 lg:px-10 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+            >
+              <Reveal delay={index * 0.08} className="flex h-full flex-col">
+                <span
+                  aria-hidden="true"
+                  className="text-outline font-display text-6xl font-extrabold leading-none tracking-tight sm:text-7xl"
+                >
+                  0{index + 1}
+                </span>
+                <h3 className="mt-6 font-display text-xl font-bold leading-snug text-carbon sm:text-2xl lg:min-h-[4.25rem]">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-slate-600">{step.description}</p>
               </Reveal>
             </li>
           ))}

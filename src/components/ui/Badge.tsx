@@ -4,11 +4,11 @@ import { cn } from '@/utils/cn'
 export type BadgeVariant = 'gold' | 'navy' | 'outline' | 'light' | 'glass'
 
 const variantClasses: Record<BadgeVariant, string> = {
-  gold: 'bg-gold-500 text-navy-950',
-  navy: 'bg-navy-800 text-white',
-  outline: 'border border-navy-200 bg-white text-navy-800',
-  light: 'bg-navy-50 text-navy-800',
-  glass: 'bg-navy-950/60 text-white backdrop-blur',
+  gold: 'border-gold-500 bg-gold-500 text-midnight',
+  navy: 'border-navy-800 bg-navy-800 text-white',
+  outline: 'border-slate-900/15 bg-transparent text-carbon',
+  light: 'border-transparent bg-ivory text-carbon',
+  glass: 'border-white/20 bg-midnight/50 text-white backdrop-blur',
 }
 
 interface BadgeProps {
@@ -21,7 +21,7 @@ export function Badge({ children, variant = 'gold', className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase leading-none tracking-[0.14em]',
+        'inline-flex items-center gap-1.5 border px-2.5 py-1 font-display text-[10px] font-bold uppercase leading-none tracking-[0.18em]',
         variantClasses[variant],
         className,
       )}

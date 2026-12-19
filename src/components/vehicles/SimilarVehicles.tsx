@@ -15,10 +15,10 @@ export function SimilarVehicles({ vehicle }: SimilarVehiclesProps) {
   }
 
   return (
-    <section className="border-t border-slate-100 bg-mist py-16 sm:py-20">
+    <section className="border-t border-slate-900/10 bg-ivory py-20 sm:py-24 lg:py-28">
       <div className="container-page">
         <SectionTitle eyebrow="Vous aimerez aussi" title="Véhicules similaires" />
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {similar.map((item) => (
             <VehicleCard key={item.slug} vehicle={item} />
           ))}

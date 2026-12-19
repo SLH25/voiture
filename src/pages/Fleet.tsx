@@ -71,23 +71,26 @@ export function Fleet() {
         title="Trouvez la voiture idéale pour votre trajet"
         description="De la berline économique au SUV premium — parcourez la flotte, ouvrez le véhicule qui vous plaît et envoyez-nous un message WhatsApp pour confirmer le prix, la disponibilité et les conditions de location."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Véhicules' }]}
+        image="/images/site/cta-bg.jpg"
       />
 
-      <section className="section bg-mist">
-        <div className="container-page">
-          <VehicleFilters
-            category={category}
-            search={search}
-            resultCount={vehicles.length}
-            totalCount={getVehicles().length}
-            onCategoryChange={(next) => updateParams({ category: next })}
-            onSearchChange={handleSearchChange}
-            onReset={handleReset}
-          />
-
-          <div className="mt-8">
-            <VehicleGrid vehicles={vehicles} onReset={handleReset} />
+      <section className="bg-ivory pb-20 sm:pb-28">
+        <div className="z-30 border-b border-slate-900/10 bg-ivory/90 backdrop-blur-md lg:sticky lg:top-20">
+          <div className="container-page">
+            <VehicleFilters
+              category={category}
+              search={search}
+              resultCount={vehicles.length}
+              totalCount={getVehicles().length}
+              onCategoryChange={(next) => updateParams({ category: next })}
+              onSearchChange={handleSearchChange}
+              onReset={handleReset}
+            />
           </div>
+        </div>
+
+        <div className="container-page pt-10 sm:pt-14">
+          <VehicleGrid vehicles={vehicles} onReset={handleReset} />
         </div>
       </section>
 

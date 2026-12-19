@@ -25,7 +25,7 @@
   h4,
   h5,
   h6 {
-    @apply font-semibold text-navy-900;
+    @apply font-display font-bold text-carbon;
     text-wrap: balance;
   }
 
@@ -34,13 +34,13 @@
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-    outline: 2px solid #f5b900;
-    outline-offset: 2px;
+    outline: 2px solid #d5a83d;
+    outline-offset: 3px;
   }
 
   ::selection {
-    background-color: #f5b900;
-    color: #061438;
+    background-color: #d5a83d;
+    color: #0a1530;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -61,10 +61,49 @@
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 xl:px-16;
   }
 
   .section {
-    @apply py-16 sm:py-20 lg:py-28;
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+
+  /* Small uppercase label set in Manrope, preceded by a short gold rule. */
+  .eyebrow {
+    @apply font-display text-[11px] font-bold uppercase leading-none tracking-[0.28em];
+  }
+
+  /* Oversized uppercase display type used for the hero and closing statements. */
+  .display-hero {
+    @apply font-display font-bold uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  /* Editorial section headings, sentence case, tighter than the body copy. */
+  .display-title {
+    @apply font-display font-bold;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* Outlined numerals used in the "Comment ça marche" and empty states. */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(10, 21, 48, 0.22);
+  }
+
+  .text-outline-gold {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(213, 168, 61, 0.55);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

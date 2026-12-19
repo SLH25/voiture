@@ -1,11 +1,15 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Button } from '@/components/ui/Button'
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 import { site } from '@/config/site'
 import { CATEGORY_PLURAL_LABELS, VEHICLE_CATEGORIES } from '@/data/vehicles'
 import { getGeneralWhatsAppUrl } from '@/lib/booking'
 
-const linkClass = 'text-sm text-slate-400 transition-colors hover:text-gold-300'
+const linkClass =
+  'inline-flex items-center text-sm text-white/55 transition-colors duration-300 hover:text-gold-300'
+
+const columnTitleClass = 'eyebrow text-gold-300'
 
 const currentYear = new Date().getFullYear()
 
@@ -14,18 +18,46 @@ export function Footer() {
   const hasExtraContact = Boolean(email || address || hours)
 
   return (
-    <footer className="relative overflow-hidden bg-navy-950 text-slate-300">
+    <footer className="relative overflow-hidden bg-midnight text-white">
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-navy-700/40 blur-3xl"
+        className="pointer-events-none absolute -top-48 left-1/2 h-[30rem] w-[56rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-royal/30 blur-[120px]"
       />
 
-      <div className="container-page relative py-14 sm:py-16">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <div className="container-page relative">
+        {/* Closing statement */}
+        <div className="border-b border-white/10 py-20 sm:py-24 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div className="lg:col-span-8">
+              <p className="eyebrow flex items-center gap-3 text-gold-300">
+                <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+                {site.name}
+              </p>
+              <p className="display-hero mt-6 text-[clamp(2.2rem,5.2vw,4.6rem)] text-white">
+                Votre prochaine voiture
+                <br />
+                <span className="text-gold-400">vous attend.</span>
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 lg:justify-self-end">
+              <p className="max-w-sm text-sm leading-relaxed text-white/60">
+                Un message suffit pour connaître le prix, la disponibilité et les conditions de
+                location du véhicule qui vous plaît.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <WhatsAppButton href={getGeneralWhatsAppUrl()}>Réserver sur WhatsApp</WhatsAppButton>
+                <Button href={site.whatsapp.tel} variant="outlineLight">
+                  <Phone aria-hidden="true" className="h-4 w-4" />
+                  {site.whatsapp.display}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Link columns */}
+        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <img
               src="/logo/logo-trim.png"
@@ -34,12 +66,11 @@ export function Footer() {
               height={200}
               loading="lazy"
               decoding="async"
-              className="h-20 w-auto sm:h-24"
+              className="h-16 w-auto sm:h-20"
             />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">{site.description}</p>
-            <WhatsAppButton href={getGeneralWhatsAppUrl()} size="sm" className="mt-6">
-              Réserver sur WhatsApp
-            </WhatsAppButton>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
+              {site.description}
+            </p>
 
             {site.social.length > 0 ? (
               <ul className="mt-6 flex flex-wrap gap-2">
@@ -49,7 +80,7 @@ export function Footer() {
                       href={profile.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center rounded-full border border-white/15 px-4 text-xs font-semibold text-slate-200 transition-colors hover:border-gold-400 hover:text-gold-300"
+                      className="inline-flex h-9 items-center border border-white/15 px-4 font-display text-[10px] font-bold uppercase tracking-[0.18em] text-white/80 transition-colors hover:border-gold-400 hover:text-gold-300"
                     >
                       {profile.label}
                     </a>
@@ -60,8 +91,8 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">Explorer</h2>
-            <ul className="mt-4 space-y-2.5">
+            <h2 className={columnTitleClass}>Explorer</h2>
+            <ul className="mt-5 space-y-3">
               {site.nav.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className={linkClass}>
@@ -73,8 +104,8 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">Nos véhicules</h2>
-            <ul className="mt-4 space-y-2.5">
+            <h2 className={columnTitleClass}>Nos véhicules</h2>
+            <ul className="mt-5 space-y-3">
               {VEHICLE_CATEGORIES.map((category) => (
                 <li key={category}>
                   <Link
@@ -89,24 +120,24 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white">Contact</h2>
-            <ul className="mt-4 space-y-3">
+            <h2 className={columnTitleClass}>Contact</h2>
+            <ul className="mt-5 space-y-4">
               <li>
                 <a
                   href={site.whatsapp.tel}
-                  className="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-200 transition-colors hover:text-gold-300"
+                  className="inline-flex items-center gap-2.5 font-display text-sm font-semibold text-white transition-colors hover:text-gold-300"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4 text-gold-400" />
                   {site.whatsapp.display}
                 </a>
-                <p className="mt-1 pl-[1.65rem] text-xs text-slate-500">WhatsApp & appels</p>
+                <p className="mt-1 pl-[1.65rem] text-xs text-white/40">WhatsApp & appels</p>
               </li>
 
               {email ? (
                 <li>
                   <a
                     href={`mailto:${email}`}
-                    className="inline-flex items-center gap-2.5 text-sm text-slate-300 transition-colors hover:text-gold-300"
+                    className="inline-flex items-center gap-2.5 text-sm text-white/70 transition-colors hover:text-gold-300"
                   >
                     <Mail aria-hidden="true" className="h-4 w-4 text-gold-400" />
                     {email}
@@ -115,14 +146,14 @@ export function Footer() {
               ) : null}
 
               {address ? (
-                <li className="flex items-start gap-2.5 text-sm text-slate-300">
+                <li className="flex items-start gap-2.5 text-sm text-white/70">
                   <MapPin aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                   {address}
                 </li>
               ) : null}
 
               {hours ? (
-                <li className="flex items-start gap-2.5 text-sm text-slate-300">
+                <li className="flex items-start gap-2.5 text-sm text-white/70">
                   <Clock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
                   {hours}
                 </li>
@@ -130,7 +161,7 @@ export function Footer() {
             </ul>
 
             {!hasExtraContact ? (
-              <p className="mt-4 text-xs leading-relaxed text-slate-500">
+              <p className="mt-4 text-xs leading-relaxed text-white/40">
                 L’e-mail, l’adresse et les horaires seront publiés ici dès qu’ils seront
                 disponibles.
               </p>
@@ -138,10 +169,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} SABR MOBILITY. Tous droits réservés.</p>
-          <p className="font-semibold tracking-[0.12em] text-slate-400">{site.slogan}</p>
+          <p className="eyebrow text-[10px] text-white/50">{site.slogan}</p>
         </div>
+      </div>
+
+      {/* Watermark */}
+      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
+        <p className="display-hero -mb-[0.2em] whitespace-nowrap text-center text-[clamp(2rem,9.5vw,9.5rem)] text-white/[0.04]">
+          SABR MOBILITY
+        </p>
       </div>
     </footer>
   )

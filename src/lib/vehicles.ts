@@ -50,6 +50,24 @@ export function getFeaturedVehicles(limit = 4): Vehicle[] {
   return vehicles.filter((vehicle) => vehicle.featured).slice(0, limit)
 }
 
+export interface ShowcaseVehicles {
+  lead: Vehicle
+  secondary: Vehicle[]
+}
+
+/**
+ * Featured vehicles arranged for the asymmetric home showcase:
+ * one lead vehicle (a Luxury model when available) and the remaining picks.
+ */
+export function getShowcaseVehicles(limit = 4): ShowcaseVehicles | null {
+  const featured = getFeaturedVehicles(limit)
+  if (featured.length === 0) {
+    return null
+  }
+  const lead = featured.find((vehicle) => vehicle.category === 'Luxury') ?? featured[0]
+  return { lead, secondary: featured.filter((vehicle) => vehicle.slug !== lead.slug) }
+}
+
 export function getVehicleBySlug(slug: string | undefined): Vehicle | null {
   if (!slug) {
     return null

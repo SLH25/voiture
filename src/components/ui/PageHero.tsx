@@ -17,46 +17,49 @@ interface PageHeroProps {
   children?: ReactNode
 }
 
-/** Dark header used at the top of every inner page. */
+/** Cinematic midnight header used at the top of every inner page. */
 export function PageHero({ eyebrow, title, description, crumbs, image, children }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 pb-16 pt-32 sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40">
+    <section className="relative isolate overflow-hidden bg-midnight pb-16 pt-32 text-white sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800"
+        className="absolute inset-0 -z-20 bg-[radial-gradient(110%_130%_at_82%_0%,#17377E_0%,#0A1530_58%)]"
       />
       {image ? (
-        <img
-          src={image}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
-        />
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-midnight via-midnight/85 via-40% to-midnight/30"
+          />
+        </>
       ) : null}
       <div
         aria-hidden="true"
-        className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-gold-500/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"
+        className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-midnight/80 to-transparent"
       />
 
-      <div className="container-page">
+      <div className="container-page relative">
         {crumbs && crumbs.length > 0 ? (
-          <nav aria-label="Fil d’Ariane" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-300">
+          <nav aria-label="Fil d’Ariane">
+            <ol className="flex flex-wrap items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">
               {crumbs.map((crumb, index) => (
-                <li key={`${crumb.label}-${index}`} className="flex items-center gap-1.5">
+                <li key={`${crumb.label}-${index}`} className="flex items-center gap-2">
                   {index > 0 ? (
-                    <ChevronRight aria-hidden="true" className="h-4 w-4 text-slate-500" />
+                    <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 text-white/25" />
                   ) : null}
                   {crumb.to ? (
                     <Link to={crumb.to} className="transition-colors hover:text-white">
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span aria-current="page" className="text-slate-200">
+                    <span aria-current="page" className="text-white/80">
                       {crumb.label}
                     </span>
                   )}
@@ -66,23 +69,31 @@ export function PageHero({ eyebrow, title, description, crumbs, image, children 
           </nav>
         ) : null}
 
-        <div className="max-w-3xl">
+        <div className="mt-10 max-w-4xl">
           {eyebrow ? (
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.22em] text-gold-300 backdrop-blur">
+            <p className="eyebrow flex items-center gap-3 text-gold-300">
+              <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="mt-5 text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="display-hero mt-6 text-[clamp(2.1rem,4.9vw,4.1rem)] text-white">
             {title}
           </h1>
           {description ? (
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
               {description}
             </p>
           ) : null}
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
       </div>
+
+      <p
+        aria-hidden="true"
+        className="eyebrow absolute right-0 top-1/2 hidden -translate-y-1/2 text-white/20 xl:block [writing-mode:vertical-rl]"
+      >
+        SABR MOBILITY — Location • Gestion • Transport
+      </p>
     </section>
   )
 }

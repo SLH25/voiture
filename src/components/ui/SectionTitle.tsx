@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import { cn } from '@/utils/cn'
 
 interface SectionTitleProps {
+  /** Optional section index ("01", "02"…) rendered before the eyebrow label. */
+  index?: string
   eyebrow?: string
   title: ReactNode
   description?: ReactNode
@@ -12,6 +14,7 @@ interface SectionTitleProps {
 }
 
 export function SectionTitle({
+  index,
   eyebrow,
   title,
   description,
@@ -23,24 +26,25 @@ export function SectionTitle({
 
   return (
     <div className={cn('max-w-2xl', centered && 'mx-auto text-center', className)}>
-      {eyebrow ? (
+      {eyebrow || index ? (
         <p
           className={cn(
-            'flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.22em]',
+            'eyebrow flex items-center gap-3',
             centered && 'justify-center',
             tone === 'dark' ? 'text-gold-300' : 'text-gold-700',
           )}
         >
-          <span className="h-px w-6 bg-gold-500" aria-hidden="true" />
-          {eyebrow}
-          {centered ? <span className="h-px w-6 bg-gold-500" aria-hidden="true" /> : null}
+          <span className="h-px w-8 bg-gold-500" aria-hidden="true" />
+          {index ? <span className="opacity-70">{index}</span> : null}
+          {eyebrow ? <span>{eyebrow}</span> : null}
+          {centered ? <span className="h-px w-8 bg-gold-500" aria-hidden="true" /> : null}
         </p>
       ) : null}
 
       <h2
         className={cn(
-          'mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.6rem] lg:leading-[1.1]',
-          tone === 'dark' ? 'text-white' : 'text-navy-900',
+          'display-title mt-5 text-[clamp(2rem,4.2vw,3.5rem)]',
+          tone === 'dark' ? 'text-white' : 'text-carbon',
         )}
       >
         {title}
@@ -49,8 +53,8 @@ export function SectionTitle({
       {description ? (
         <p
           className={cn(
-            'mt-4 text-base leading-relaxed sm:text-lg',
-            tone === 'dark' ? 'text-slate-300' : 'text-slate-600',
+            'mt-5 text-base leading-relaxed sm:text-lg',
+            tone === 'dark' ? 'text-white/65' : 'text-slate-600',
           )}
         >
           {description}

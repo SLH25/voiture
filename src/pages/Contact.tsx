@@ -1,6 +1,5 @@
-import { ChevronDown, CircleCheck, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ChevronDown, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { PageHero } from '@/components/ui/PageHero'
-import { Reveal } from '@/components/ui/Reveal'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 import { site } from '@/config/site'
@@ -53,48 +52,69 @@ export function Contact() {
         title="Parlons de votre location"
         description="WhatsApp est le moyen le plus rapide de nous joindre — et le seul canal que nous utilisons pour les réservations. Envoyez-nous un message et nous vous répondrons avec le prix, la disponibilité et les conditions de location."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Contact' }]}
+        image="/images/site/contact-phone.jpg"
       />
 
       <section className="section bg-white">
-        <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
-          <div className="min-w-0">
+        <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
             <SectionTitle
+              index="01"
               eyebrow="Nous contacter"
               title="WhatsApp & téléphone"
               description="Un seul numéro, deux façons de nous joindre. WhatsApp est recommandé pour les réservations, car nous pouvons tout détailler par écrit."
             />
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl bg-navy-950 p-6 text-white shadow-card-hover sm:p-7">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-500 text-navy-950">
-                  <MessageCircle aria-hidden="true" className="h-6 w-6" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-white">WhatsApp</h3>
-                <p className="mt-1 text-sm text-slate-300">
+            <div className="mt-10">
+              <h3 className="eyebrow text-carbon">
+                Ce qu’il faut indiquer dans votre message
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Plus vous partagez de détails, plus vite nous pourrons vous donner une réponse
+                exacte.
+              </p>
+              <ol className="mt-6 border-t border-slate-900/10">
+                {messageChecklist.map((item, index) => (
+                  <li key={item} className="flex gap-5 border-b border-slate-900/10 py-4">
+                    <span
+                      aria-hidden="true"
+                      className="font-display text-[11px] font-bold tracking-[0.2em] text-gold-700"
+                    >
+                      0{index + 1}
+                    </span>
+                    <span className="text-base text-slate-700">{item}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 lg:pl-4 xl:pl-10">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="flex flex-col bg-midnight p-7 text-white sm:p-8">
+                <p className="eyebrow text-gold-300">WhatsApp</p>
+                <h3 className="display-title mt-4 text-2xl text-white">
                   Le moyen le plus rapide d’obtenir un tarif et de réserver.
-                </p>
-                <p className="mt-4 text-2xl font-extrabold tracking-tight text-gold-400">
+                </h3>
+                <p className="mt-6 font-display text-2xl font-bold tracking-tight text-gold-400 sm:text-[1.75rem]">
                   {site.whatsapp.display}
                 </p>
-                <WhatsAppButton href={getGeneralWhatsAppUrl()} className="mt-5 w-full">
+                <WhatsAppButton href={getGeneralWhatsAppUrl()} className="mt-7 w-full">
                   Ouvrir WhatsApp
                 </WhatsAppButton>
               </div>
 
-              <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-card sm:p-7">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 text-navy-800">
-                  <Phone aria-hidden="true" className="h-6 w-6" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-navy-900">Appel téléphonique</h3>
-                <p className="mt-1 text-sm text-slate-600">
+              <div className="flex flex-col border border-slate-900/10 bg-white p-7 sm:p-8">
+                <p className="eyebrow text-gold-700">Téléphone</p>
+                <h3 className="display-title mt-4 text-2xl text-carbon">
                   Vous préférez parler ? Appelez-nous au même numéro.
-                </p>
-                <p className="mt-4 text-2xl font-extrabold tracking-tight text-navy-900">
+                </h3>
+                <p className="mt-6 font-display text-2xl font-bold tracking-tight text-carbon sm:text-[1.75rem]">
                   {site.whatsapp.display}
                 </p>
                 <a
                   href={site.whatsapp.tel}
-                  className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-navy-200 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-800 hover:bg-navy-50"
+                  className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 border border-carbon/20 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-carbon transition-colors hover:border-carbon hover:bg-carbon hover:text-white"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4" />
                   Appeler maintenant
@@ -103,25 +123,25 @@ export function Contact() {
             </div>
 
             {hasExtraContact ? (
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-6 border-t border-slate-900/10">
                 {email ? (
-                  <li className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3.5 text-sm text-navy-900 shadow-card">
+                  <li className="flex items-center gap-3 border-b border-slate-900/10 py-4 text-sm text-carbon">
                     <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-600" />
-                    <a href={`mailto:${email}`} className="font-semibold hover:text-gold-700">
+                    <a href={`mailto:${email}`} className="font-medium hover:text-gold-700">
                       {email}
                     </a>
                   </li>
                 ) : null}
                 {address ? (
-                  <li className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3.5 text-sm text-navy-900 shadow-card">
+                  <li className="flex items-center gap-3 border-b border-slate-900/10 py-4 text-sm text-carbon">
                     <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-600" />
-                    <span className="font-semibold">{address}</span>
+                    <span className="font-medium">{address}</span>
                   </li>
                 ) : null}
                 {hours ? (
-                  <li className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3.5 text-sm text-navy-900 shadow-card">
+                  <li className="flex items-center gap-3 border-b border-slate-900/10 py-4 text-sm text-carbon">
                     <Clock aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-600" />
-                    <span className="font-semibold">{hours}</span>
+                    <span className="font-medium">{hours}</span>
                   </li>
                 ) : null}
               </ul>
@@ -132,59 +152,37 @@ export function Contact() {
               </p>
             )}
 
-            <div className="mt-10 rounded-3xl border border-slate-100 bg-mist/70 p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-navy-900">
-                Ce qu’il faut indiquer dans votre message
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                Plus vous partagez de détails, plus vite nous pourrons vous donner une réponse
-                exacte.
+            <div className="mt-6 border-l-2 border-gold-500 bg-ivory px-5 py-4 text-sm leading-relaxed">
+              <p className="font-semibold text-carbon">
+                La réservation se fait uniquement sur WhatsApp.
               </p>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {messageChecklist.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-sm text-slate-700">
-                    <CircleCheck aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-1 text-slate-600">
+                Nous ne collectons aucun paiement ni aucune donnée bancaire sur ce site.
+              </p>
             </div>
-          </div>
-
-          <div className="min-w-0">
-            <Reveal>
-              <img
-                src="/images/site/contact-phone.jpg"
-                alt="Envoi d’un message WhatsApp depuis un smartphone pour réserver une voiture de location"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full rounded-[2rem] object-cover shadow-card-hover"
-              />
-              <div className="mt-5 rounded-3xl bg-navy-50 p-5 text-sm leading-relaxed text-navy-900">
-                <p className="font-bold">La réservation se fait uniquement sur WhatsApp.</p>
-                <p className="mt-1 text-navy-800/80">
-                  Nous ne collectons aucun paiement ni aucune donnée bancaire sur ce site.
-                </p>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section bg-ivory">
         <div className="container-page">
-          <SectionTitle align="center" eyebrow="FAQ" title="Questions fréquentes" />
-          <div className="mx-auto mt-10 max-w-3xl divide-y divide-slate-200 overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-card">
+          <SectionTitle index="02" eyebrow="FAQ" title="Questions fréquentes" />
+          <div className="mt-10 max-w-4xl divide-y divide-slate-900/10 border-y border-slate-900/10">
             {faqs.map((faq) => (
-              <details key={faq.question} className="group px-6 py-5 sm:px-8">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-navy-900 [&::-webkit-details-marker]:hidden">
+              <details key={faq.question} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold text-carbon transition-colors hover:text-gold-700 sm:text-xl [&::-webkit-details-marker]:hidden">
                   {faq.question}
-                  <ChevronDown
+                  <span
                     aria-hidden="true"
-                    className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-180"
-                  />
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-slate-900/15 transition-colors group-open:border-gold-500 group-open:bg-gold-500"
+                  >
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
+                    />
+                  </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                <p className="pb-6 pr-10 text-base leading-relaxed text-slate-600 sm:text-lg">
                   {faq.answer}
                 </p>
               </details>
