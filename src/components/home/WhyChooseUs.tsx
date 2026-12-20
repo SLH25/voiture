@@ -39,7 +39,7 @@ export function WhyChooseUs() {
           <Reveal className="lg:col-span-5">
             <SectionTitle
               tone="dark"
-              index="03"
+              index="04"
               eyebrow="Pourquoi SABR MOBILITY"
               title="Une flotte premium, une réservation simple et personnelle"
               description="Nous pensons que louer une voiture doit rester simple. Vous choisissez le véhicule, et nous confirmons les détails — prix, disponibilité et conditions — en une seule conversation WhatsApp."

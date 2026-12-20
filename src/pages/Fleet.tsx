@@ -96,7 +96,7 @@ export function Fleet() {
 
       <CTASection
         title="Vous hésitez sur le choix de la voiture ?"
-        description="Dites-nous combien de passagers vous êtes, où vous allez et pour combien de temps. Nous vous recommanderons le véhicule le plus adapté de notre flotte."
+        description="Dites-nous combien de passagers vous êtes, où vous allez et pour combien de temps — location classique, navette aéroport, déplacement officiel ou événement. Nous vous recommanderons le véhicule le plus adapté de notre flotte."
         topic="le choix d’un véhicule"
       />
     </>

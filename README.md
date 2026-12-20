@@ -4,6 +4,8 @@ Site vitrine **entièrement en français** (textes, messages WhatsApp prérempli
 
 Les visiteurs parcourent la flotte, ouvrent un véhicule et contactent l’équipe **directement sur WhatsApp** : pas de back-end, pas de compte, pas de paiement, pas de formulaire de contact. Chaque appel à l’action ouvre `wa.me` avec un message prérempli encodé dans l’URL.
 
+Le site présente aussi les autres services de la marque, au-delà de la location classique : **navettes aéroport ↔ domicile**, **déplacements d’autorités et de personnalités avec sécurité et escorte** et **location de véhicules pour événements** (voir [Gérer les services](#gérer-les-services)).
+
 ## Points clés
 
 - **React 19 + Vite 8 + TypeScript 7**, configuration stricte (`verbatimModuleSyntax`, `erasableSyntaxOnly`, `noUnusedLocals`).
@@ -19,11 +21,11 @@ Les visiteurs parcourent la flotte, ouvrent un véhicule et contactent l’équi
 
 | Route | Page | Notes |
 | --- | --- | --- |
-| `/` | Accueil | Hero cinématique, bandeau de chiffres, collage « L’expérience SABR MOBILITY », collection asymétrique (4 véhicules vedettes), « Pourquoi SABR MOBILITY », processus en 3 étapes, témoignages d’exemple, bandeau CTA |
+| `/` | Accueil | Hero cinématique, bandeau de chiffres, collage « L’expérience SABR MOBILITY », collection asymétrique (4 véhicules vedettes), « Nos services » (location, navettes aéroport, déplacements officiels avec escorte, événements), « Pourquoi SABR MOBILITY », processus en 3 étapes, témoignages d’exemple, bandeau CTA |
 | `/vehicules` | Véhicules | Onglets texte par catégorie (soulignement champagne, barre collante sur desktop) et recherche synchronisés avec l’URL : `?categorie=SUV`, `?q=camry` |
 | `/vehicules/:slug` | Fiche véhicule | En-tête Midnight avec galerie (fondu/zoom, compteur 01 — 03, flèches, vignettes, clavier ← →), caractéristiques, conditions de location, encart WhatsApp Midnight collant, véhicules similaires |
-| `/a-propos` | À propos | Piliers de la marque (Location / Gestion / Transport), aperçu de la flotte par catégorie |
-| `/contact` | Contact | Cartes WhatsApp & téléphone, checklist de message, FAQ (`<details>`) |
+| `/a-propos` | À propos | Piliers de la marque (Location / Gestion / Transport), « Nos services », aperçu de la flotte par catégorie |
+| `/contact` | Contact | Cartes WhatsApp & téléphone, checklist de message, FAQ (`<details>`) dont « Proposez-vous d’autres services que la location ? » |
 | `*` | 404 | Affichée aussi pour un slug de véhicule inconnu |
 
 > Les anciennes URL anglaises (`/fleet`, `/about`) ne sont pas redirigées : elles affichent la page 404.
@@ -111,7 +113,7 @@ Pourriez-vous m’aider ?
 Merci.
 ```
 
-Sujets employés dans le site : `la location d’une voiture`, `le choix d’un véhicule`, `un véhicule en particulier`, `SABR MOBILITY`.
+Sujets employés dans le site : `la location d’une voiture`, `le choix d’un véhicule`, `un véhicule en particulier`, `SABR MOBILITY`, ainsi que, pour les services (`src/data/services.ts`) : `la location d’un véhicule`, `une navette entre l’aéroport et mon domicile`, `un déplacement d’autorité ou de personnalité, avec sécurité et escorte`, `une location de véhicule pour un événement`.
 
 Chaque lien WhatsApp utilise `target="_blank"` et `rel="noopener noreferrer"`.
 
@@ -161,6 +163,30 @@ La recherche de `src/lib/vehicles.ts` indexe à la fois la valeur technique et l
 
 > Aucun prix n’est stocké : chaque carte et chaque fiche affiche **« Prix sur demande »** (`site.priceLabel`), et les conditions de location sont confirmées sur WhatsApp. L’ancien prix de vente de la Corolla n’est volontairement utilisé nulle part.
 
+## Gérer les services
+
+Les quatre services de SABR MOBILITY vivent dans **`src/data/services.ts`** (tableau `services`, typé par `Service`) et sont rendus par **`src/components/services/ServiceList.tsx`**, réutilisé par la section « Nos services » de l’accueil (`src/components/home/Services.tsx`) et par la page À propos. Le pied de page reprend la liste des titres.
+
+```ts
+export interface Service {
+  id: string        // identifiant stable (clé React)
+  title: string     // titre affiché (carte, page À propos, pied de page)
+  description: string
+  points: string[]  // lignes à tiret champagne sous la description
+  icon: LucideIcon  // icône Lucide (KeyRound, Plane, ShieldCheck, CalendarHeart…)
+  topic: string     // sujet inséré dans le message WhatsApp prérempli
+}
+```
+
+| `id` | Service | Sujet WhatsApp (`topic`) |
+| --- | --- | --- |
+| `location` | Location de véhicules | `la location d’un véhicule` |
+| `navettes-aeroport` | Navettes aéroport ↔ domicile | `une navette entre l’aéroport et mon domicile` |
+| `deplacements-officiels` | Déplacements d’autorités et de personnalités | `un déplacement d’autorité ou de personnalité, avec sécurité et escorte` |
+| `evenements` | Location pour événements | `une location de véhicule pour un événement` |
+
+Chaque carte ouvre `getGeneralWhatsAppUrl(service.topic)` (« Bonjour SABR MOBILITY, je souhaite obtenir plus d’informations concernant : {sujet}. Pourriez-vous m’aider ? »). Pour ajouter un service, ajoutez une entrée dans `services` (icône Lucide importée en tête de fichier) : la grille, la numérotation `01–04` et le pied de page suivent automatiquement. La description du site (`src/config/site.ts`), les métas de `index.html`, la FAQ et le bandeau CTA de la page Contact mentionnent les services — pensez à les ajuster si l’offre change.
+
 ## Coordonnées, réseaux sociaux et avis
 
 - **`src/config/site.ts`** → `contact.email`, `contact.address`, `contact.hours` valent `null` et `social` vaut `[]`. Le pied de page et la page Contact masquent les valeurs vides et affichent à la place une courte note « bientôt disponible ». Remplissez-les et l’interface les affiche automatiquement (e-mail → `mailto:`, réseaux → boutons externes).
@@ -197,7 +223,7 @@ La recherche de `src/lib/vehicles.ts` indexe à la fois la valeur technique et l
   - Netlify : ajoutez un fichier `_redirects` dans `public/` contenant `/* /index.html 200`.
   - Vercel : ajoutez la réécriture `{ "source": "/(.*)", "destination": "/index.html" }`.
   - Nginx : `try_files $uri $uri/ /index.html;`.
-- Sortie de build : `npm run build` → `dist/` (fichiers statiques + `images/` + `logo/`). Build actuel : `index.html` 2,11 Ko (gzip 0,78 Ko), CSS 38,50 Ko (gzip 7,71 Ko) et JS 531,08 Ko (gzip 167,67 Ko, React + Router + Framer Motion + Lucide inclus).
+- Sortie de build : `npm run build` → `dist/` (fichiers statiques + `images/` + `logo/`). Build actuel : `index.html` 2,34 Ko (gzip 0,84 Ko), CSS 39,45 Ko (gzip 7,80 Ko) et JS 536,20 Ko (gzip 168,90 Ko, React + Router + Framer Motion + Lucide inclus).
 
 ## Crédits photos
 
@@ -253,6 +279,7 @@ frontend/
 │  ├─ main.tsx, index.css, vite-env.d.ts
 │  ├─ config/site.ts           # marque, numéro WhatsApp, navigation, placeholders contact/réseaux
 │  ├─ data/vehicles.ts         # flotte de démonstration (10 véhicules, 5 catégories) + libellés français
+│  ├─ data/services.ts         # les quatre services (location, navettes aéroport, déplacements officiels, événements)
 │  ├─ lib/
 │  │  ├─ vehicles.ts           # couche d'accès aux données (filtres, recherche, similaires, compteurs)
 │  │  └─ booking.ts            # constructeurs d'URL WhatsApp
@@ -262,7 +289,8 @@ frontend/
 │  ├─ components/
 │  │  ├─ ui/                   # Button, Badge, SectionTitle, Reveal, ParallaxImage, WhatsAppButton, PageHero, Logo
 │  │  ├─ layout/               # Navbar, Footer, Layout, ScrollToTop
-│  │  ├─ home/                 # Hero, StatsStrip, Experience, FeaturedVehicles, WhyChooseUs, HowItWorks, CTASection, Testimonials
+│  │  ├─ home/                 # Hero, StatsStrip, Experience, FeaturedVehicles, Services, WhyChooseUs, HowItWorks, CTASection, Testimonials
+│  │  ├─ services/             # ServiceList (grille des services, partagée accueil / À propos)
 │  │  └─ vehicles/             # VehicleCard, VehicleFilters, VehicleGrid, VehicleGallery, EnquiryCard, SimilarVehicles
 │  └─ pages/                   # Home, Fleet, VehicleDetails, About, Contact, NotFound
 ├─ .env.example, tailwind.config.js, vite.config.ts, tsconfig*.json

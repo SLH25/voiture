@@ -1,6 +1,7 @@
 import { ArrowRight, CircleCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { CTASection } from '@/components/home/CTASection'
+import { ServiceList } from '@/components/services/ServiceList'
 import { Button } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { ParallaxImage } from '@/components/ui/ParallaxImage'
@@ -22,7 +23,7 @@ const pillars = [
   },
   {
     title: 'Transport',
-    text: 'Plus qu’une simple location : racontez-nous votre trajet et nous vous aiderons à choisir le véhicule le plus adapté à la route à venir.',
+    text: 'Plus qu’une simple location : navettes aéroport ↔ domicile, déplacements d’autorités et de personnalités avec sécurité et escorte, et locations de véhicules pour événements.',
   },
 ]
 
@@ -46,7 +47,7 @@ export function About() {
       <PageHero
         eyebrow="À propos"
         title="SABR MOBILITY — Location • Gestion • Transport"
-        description="Une marque de location de voiture fondée sur trois idées simples : louer le bon véhicule, bien le gérer, et vous emmener là où vous devez aller."
+        description="Une marque de location de voiture fondée sur trois idées simples : louer le bon véhicule, bien le gérer, et vous emmener là où vous devez aller — navettes aéroport, déplacements officiels avec escorte, événements."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'À propos' }]}
         image="/images/site/about-1.jpg"
       />
@@ -140,10 +141,25 @@ export function About() {
       </section>
 
       <section className="section bg-white">
+        <div className="container-page">
+          <SectionTitle
+            index="03"
+            eyebrow="Nos services"
+            title="Des trajets particuliers, un accompagnement à part"
+            description="En plus de la location classique, notre flotte et notre équipe prennent en charge vos navettes aéroport ↔ domicile, les déplacements d’autorités et de personnalités avec sécurité et escorte, et la location de véhicules pour vos événements."
+          />
+
+          <div className="mt-14 lg:mt-16">
+            <ServiceList />
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-ivory">
         <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionTitle
-              index="03"
+              index="04"
               eyebrow="Notre flotte en un coup d’œil"
               title="Cinq catégories, une seule flotte"
               description="Choisissez la catégorie qui correspond à votre trajet et ouvrez les véhicules disponibles."

@@ -24,7 +24,7 @@ export function HowItWorks() {
     <section className="section bg-white">
       <div className="container-page">
         <SectionTitle
-          index="04"
+          index="05"
           eyebrow="Comment ça marche"
           title="De la découverte à la réservation en trois étapes"
           description="Pas de compte, pas de formulaire de paiement en ligne. WhatsApp est le seul canal que nous utilisons pour les réservations : chaque détail est confirmé par une vraie personne."

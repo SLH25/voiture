@@ -18,7 +18,7 @@ const conditions = [
 
 export function VehicleDetails() {
   const { slug } = useParams<{ slug: string }>()
-  const vehicle = getVehicleBySlug(slug)
+  const vehicle = getVehicleBySlug(slug ?? "")
 
   usePageMeta({
     title: vehicle

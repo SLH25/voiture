@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 import { site } from '@/config/site'
 import { CATEGORY_PLURAL_LABELS, VEHICLE_CATEGORIES } from '@/data/vehicles'
+import { services } from '@/data/services'
 import { getGeneralWhatsAppUrl } from '@/lib/booking'
 
 const linkClass =
@@ -71,6 +72,18 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
               {site.description}
             </p>
+
+            <ul className="mt-6 space-y-2.5">
+              {services.map((service) => (
+                <li
+                  key={service.id}
+                  className="flex items-start gap-3 text-sm leading-snug text-white/60"
+                >
+                  <span aria-hidden="true" className="mt-[0.6rem] h-px w-4 shrink-0 bg-gold-500" />
+                  {service.title}
+                </li>
+              ))}
+            </ul>
 
             {site.social.length > 0 ? (
               <ul className="mt-6 flex flex-wrap gap-2">

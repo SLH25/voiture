@@ -87,8 +87,9 @@ export function Hero() {
             className="mt-7 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
           >
             Choisissez la voiture qui correspond à votre trajet — de la berline économique au SUV
-            premium. Envoyez-nous un message WhatsApp : notre équipe vous confirme le prix, la
-            disponibilité et les conditions de location.
+            premium, en passant par nos navettes aéroport, déplacements officiels avec escorte et
+            locations pour événements. Envoyez-nous un message WhatsApp : notre équipe vous
+            confirme le prix, la disponibilité et les conditions de location.
           </motion.p>
 
           <motion.div

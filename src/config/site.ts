@@ -49,9 +49,10 @@ export const site: SiteConfig = {
   name: 'SABR MOBILITY',
   shortName: 'SABR',
   slogan: 'Location • Gestion • Transport',
-  tagline: 'Location de voiture premium, réservation directe sur WhatsApp.',
+  tagline:
+    'Location de voitures, navettes aéroport, déplacements officiels avec escorte et événements — réservation directe sur WhatsApp.',
   description:
-    'SABR MOBILITY — Location • Gestion • Transport. Berlines, SUV et voitures de luxe et premium à louer, avec une réservation rapide et directe sur WhatsApp.',
+    'SABR MOBILITY — Location • Gestion • Transport. Location de voitures, navettes aéroport ↔ domicile, déplacements d’autorités et de personnalités avec sécurité et escorte, et location de véhicules pour événements. Réservation sur WhatsApp.',
   priceLabel: 'Prix sur demande',
   whatsapp: {
     number: whatsappNumber,

@@ -11,6 +11,7 @@ const messageChecklist = [
   'Vos dates de location et la durée souhaitée',
   'Vos préférences de prise en charge et de retour',
   'Le nombre de passagers',
+  'La nature du trajet : location, navette aéroport, déplacement officiel ou événement',
 ]
 
 const faqs = [
@@ -18,6 +19,11 @@ const faqs = [
     question: 'Comment réserver une voiture ?',
     answer:
       'Ouvrez le véhicule qui vous plaît et touchez le bouton WhatsApp. Un message est prérempli avec les détails du véhicule — ajoutez vos dates et envoyez-le. Nous vous répondons avec le prix, la disponibilité et les conditions de location.',
+  },
+  {
+    question: 'Proposez-vous d’autres services que la location ?',
+    answer:
+      'Oui. En plus de la location de voitures, SABR MOBILITY assure les navettes entre l’aéroport et votre domicile — à l’arrivée comme au départ —, les déplacements d’autorités et de personnalités en voitures haut de gamme avec sécurité et escorte, ainsi que la location de véhicules pour événements. Décrivez-nous votre trajet sur WhatsApp et nous vous indiquerons le véhicule et les conditions adaptés.',
   },
   {
     question: 'Pourquoi les prix ne sont-ils pas affichés sur le site ?',
@@ -39,7 +45,7 @@ const faqs = [
 export function Contact() {
   usePageMeta({
     title: `Contact — ${site.name}`,
-    description: `Contactez ${site.name} sur WhatsApp au ${site.whatsapp.display} pour les prix de location, la disponibilité et les conditions de location.`,
+    description: `Contactez ${site.name} sur WhatsApp au ${site.whatsapp.display} pour vos locations, navettes aéroport ↔ domicile, déplacements officiels avec escorte et locations pour événements.`,
   })
 
   const { email, address, hours } = site.contact
@@ -50,7 +56,7 @@ export function Contact() {
       <PageHero
         eyebrow="Contact"
         title="Parlons de votre location"
-        description="WhatsApp est le moyen le plus rapide de nous joindre — et le seul canal que nous utilisons pour les réservations. Envoyez-nous un message et nous vous répondrons avec le prix, la disponibilité et les conditions de location."
+        description="WhatsApp est le moyen le plus rapide de nous joindre — et le seul canal que nous utilisons pour les réservations. Location, navette aéroport ↔ domicile, déplacement d’autorité ou de personnalité avec sécurité et escorte, événement : envoyez-nous un message et nous vous répondrons avec le prix, la disponibilité et les conditions."
         crumbs={[{ label: 'Accueil', to: '/' }, { label: 'Contact' }]}
         image="/images/site/contact-phone.jpg"
       />

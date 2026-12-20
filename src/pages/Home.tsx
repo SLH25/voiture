@@ -3,6 +3,7 @@ import { Experience } from '@/components/home/Experience'
 import { FeaturedVehicles } from '@/components/home/FeaturedVehicles'
 import { Hero } from '@/components/home/Hero'
 import { HowItWorks } from '@/components/home/HowItWorks'
+import { Services } from '@/components/home/Services'
 import { StatsStrip } from '@/components/home/StatsStrip'
 import { Testimonials } from '@/components/home/Testimonials'
 import { WhyChooseUs } from '@/components/home/WhyChooseUs'
@@ -21,6 +22,7 @@ export function Home() {
       <StatsStrip />
       <Experience />
       <FeaturedVehicles />
+      <Services />
       <WhyChooseUs />
       <HowItWorks />
       <Testimonials />
