@@ -1,7 +1,10 @@
 /** Fallback used when VITE_WHATSAPP_NUMBER is missing or invalid. */
-const FALLBACK_NUMBER = '971552616213'
+const FALLBACK_NUMBER = '657066834'
 
-/** Keep digits only, and fall back to the default number when the value is unusable. */
+/**
+ * Keep digits only, and fall back to the default number when the value is unusable.
+ * Both international numbers (country code first) and local numbers are accepted.
+ */
 export function normalizeWhatsAppNumber(
   value: string | undefined,
   fallback: string = FALLBACK_NUMBER,
@@ -10,7 +13,16 @@ export function normalizeWhatsAppNumber(
   return digits.length >= 8 ? digits : fallback
 }
 
-/** Human readable phone number, e.g. 971552616213 -> "+971 55 261 6213". */
+/** Numbers of 10 digits or more are treated as international (country code included). */
+function isInternationalNumber(number: string): boolean {
+  return number.length >= 10
+}
+
+/**
+ * Human readable phone number.
+ * International numbers get the "+" and grouping, e.g. 971552616213 -> "+971 55 261 6213";
+ * local numbers without country code are shown exactly as provided, e.g. "657066834".
+ */
 export function formatWhatsAppDisplay(number: string): string {
   if (number.length === 12 && number.startsWith('971')) {
     return `+971 ${number.slice(3, 5)} ${number.slice(5, 8)} ${number.slice(8, 12)}`
@@ -18,7 +30,15 @@ export function formatWhatsAppDisplay(number: string): string {
   if (number.length === 10) {
     return `+${number.slice(0, 3)} ${number.slice(3, 6)} ${number.slice(6)}`
   }
-  return `+${number}`
+  if (isInternationalNumber(number)) {
+    return `+${number}`
+  }
+  return number
+}
+
+/** Ready to use `tel:` link — the "+" is only added for international numbers. */
+export function buildTelHref(number: string): string {
+  return isInternationalNumber(number) ? `tel:+${number}` : `tel:${number}`
 }
 
 /** Build a wa.me link with a pre-filled, URL-encoded message. */

@@ -66,21 +66,21 @@ Le numéro est centralisé dans `src/config/site.ts` :
 const whatsappNumber = normalizeWhatsAppNumber(import.meta.env.VITE_WHATSAPP_NUMBER)
 ```
 
-- Valeur de repli (utilisée si aucune variable d’environnement n’est définie) : **971552616213** (`src/utils/whatsapp.ts` → `FALLBACK_NUMBER`).
+- Valeur de repli (utilisée si aucune variable d’environnement n’est définie) : **657066834** (`src/utils/whatsapp.ts` → `FALLBACK_NUMBER`).
 - Pour la changer sans toucher au code, copiez `.env.example` en `.env` et définissez :
 
 ```dotenv
-VITE_WHATSAPP_NUMBER=971552616213
+VITE_WHATSAPP_NUMBER=657066834
 ```
 
-- Format : **chiffres uniquement**, indicatif pays en premier, sans `+` ni espaces (`971552616213`, pas `+971 55 261 6213`).
-- L’affichage (`+971 55 261 6213`) et le lien `tel:` sont générés automatiquement à partir des chiffres.
+- Format : **chiffres uniquement**, sans `+` ni espaces. Le numéro actuel est un numéro **local, utilisé tel quel** (sans indicatif pays) : il s’affiche `657066834`, les boutons WhatsApp ouvrent `wa.me/657066834` et les appels utilisent `tel:657066834`.
+- Si vous ajoutez un jour l’indicatif pays (`971552616213`), rien d’autre à changer : les numéros de 10 chiffres ou plus sont traités comme internationaux — affichage `+971 55 261 6213` et `tel:+971552616213` générés automatiquement.
 
 ### 2. Messages WhatsApp (en français)
 
 Toute la construction des liens tient dans deux petits fichiers :
 
-- `src/utils/whatsapp.ts` — `normalizeWhatsAppNumber`, `formatWhatsAppDisplay`, `buildWhatsAppUrl`, `buildVehicleEnquiryMessage`, `buildGeneralEnquiryMessage`.
+- `src/utils/whatsapp.ts` — `normalizeWhatsAppNumber`, `formatWhatsAppDisplay`, `buildTelHref`, `buildWhatsAppUrl`, `buildVehicleEnquiryMessage`, `buildGeneralEnquiryMessage`.
 - `src/lib/booking.ts` — `getVehicleWhatsAppUrl(vehicle)` et `getGeneralWhatsAppUrl(topic)`, utilisés par tous les boutons. La catégorie technique du véhicule (`SUV`, `Sedan`…) y est convertie en libellé français (`CATEGORY_LABELS`) avant d’être insérée dans le message.
 
 Message de demande pour un véhicule (bouton de carte, encart de la fiche, encart collant) :
@@ -223,7 +223,7 @@ Chaque carte ouvre `getGeneralWhatsAppUrl(service.topic)` (« Bonjour SABR MOBIL
   - Netlify : ajoutez un fichier `_redirects` dans `public/` contenant `/* /index.html 200`.
   - Vercel : ajoutez la réécriture `{ "source": "/(.*)", "destination": "/index.html" }`.
   - Nginx : `try_files $uri $uri/ /index.html;`.
-- Sortie de build : `npm run build` → `dist/` (fichiers statiques + `images/` + `logo/`). Build actuel : `index.html` 2,34 Ko (gzip 0,84 Ko), CSS 39,45 Ko (gzip 7,80 Ko) et JS 536,20 Ko (gzip 168,90 Ko, React + Router + Framer Motion + Lucide inclus).
+- Sortie de build : `npm run build` → `dist/` (fichiers statiques + `images/` + `logo/`). Build actuel : `index.html` 2,34 Ko (gzip 0,84 Ko), CSS 39,45 Ko (gzip 7,80 Ko) et JS 536,28 Ko (gzip 168,91 Ko, React + Router + Framer Motion + Lucide inclus).
 
 ## Crédits photos
 

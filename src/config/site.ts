@@ -1,5 +1,6 @@
 import {
   buildGeneralEnquiryMessage,
+  buildTelHref,
   buildWhatsAppUrl,
   formatWhatsAppDisplay,
   normalizeWhatsAppNumber,
@@ -23,9 +24,9 @@ export interface SiteConfig {
   description: string
   priceLabel: string
   whatsapp: {
-    /** Digits only, international format (used in wa.me links). */
+    /** Digits only (used in wa.me links). Local numbers are used as-is, e.g. "657066834". */
     number: string
-    /** Formatted for display, e.g. "+971 55 261 6213". */
+    /** Formatted for display — international numbers get "+", local numbers are shown as-is. */
     display: string
     /** Ready to use tel: link. */
     tel: string
@@ -57,7 +58,7 @@ export const site: SiteConfig = {
   whatsapp: {
     number: whatsappNumber,
     display: formatWhatsAppDisplay(whatsappNumber),
-    tel: `tel:+${whatsappNumber}`,
+    tel: buildTelHref(whatsappNumber),
     generalUrl: buildWhatsAppUrl(whatsappNumber, buildGeneralEnquiryMessage()),
   },
   contact: {
